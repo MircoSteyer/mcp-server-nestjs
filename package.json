@@ -1,0 +1,30 @@
+{
+  "name": "nestjs-mcp-server",
+  "version": "1.0.0",
+  "description": "The same domain exposed as an MCP server two ways — raw @modelcontextprotocol/sdk vs @rekog/mcp-nest — on NestJS.",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:domain": "pnpm --filter @nestjs-mcp/domain build",
+    "start:raw": "pnpm --filter @nestjs-mcp/raw-sdk start:dev",
+    "start:rekog": "pnpm --filter @nestjs-mcp/rekog start:dev",
+    "stdio:raw": "pnpm --filter @nestjs-mcp/raw-sdk start:stdio",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"{packages,apps}/**/*.ts\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0"
+  }
+}

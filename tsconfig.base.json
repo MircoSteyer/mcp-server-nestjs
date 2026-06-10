@@ -1,0 +1,19 @@
+{
+  "$comment": "Shared compiler options. nodenext + no \"type\": \"module\" anywhere = CommonJS emit (what Nest expects) WITH package.json `exports`-map resolution (what the MCP SDK's subpath imports like '@modelcontextprotocol/sdk/server/mcp.js' need).",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "declaration": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "noImplicitAny": false,
+    "forceConsistentCasingInFileNames": true
+  }
+}

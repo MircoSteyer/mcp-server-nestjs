@@ -1,0 +1,19 @@
+{
+  "name": "@nestjs-mcp/domain",
+  "version": "1.0.0",
+  "description": "Framework-agnostic catalog domain (in-memory data + business logic facade). No Nest, no MCP — just the thing both servers expose.",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch"
+  }
+}
