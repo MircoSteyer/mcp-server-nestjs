@@ -18,32 +18,37 @@ entirely.
   the free tier.
 - A tunnel tool for the public HTTPS URL: [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
   (no account needed for quick tunnels) or [`ngrok`](https://ngrok.com).
-- Some clients gate custom connectors behind a *Developer Mode* / *Build your own
-  connector* toggle in Settings. The exact wording changes over time; check
+- Some clients gate custom connectors behind a _Developer Mode_ / _Build your own
+  connector_ toggle in Settings. The exact wording changes over time; check
   Settings → Connectors if you don't see the option.
 
 ### Steps
 
 1. **Start a server.**
+
    ```bash
    pnpm start:rekog      # localhost:3002/mcp   (or start:raw → 3001)
    ```
 
 2. **Expose it over HTTPS.**
+
    ```bash
    cloudflared tunnel --url http://localhost:3002
    ```
+
    Copy the `https://<random>.trycloudflare.com` URL it prints. Your MCP
    endpoint is that URL **+ `/mcp`**.
 
 3. **Sanity-check the public URL** before wiring it into Claude — this catches
    tunnel/path mistakes early:
+
    ```bash
    ./scripts/smoke.sh    # local check; or curl the tunnel URL's /mcp directly
    curl -sS https://<random>.trycloudflare.com/mcp \
      -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
      -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}'
    ```
+
    A JSON-RPC `result` with `serverInfo` means you're good.
 
 4. **Add it in Claude.** Settings → **Connectors** → **Add custom connector**:
@@ -54,8 +59,8 @@ entirely.
    Save. Claude runs the `initialize` handshake and lists the tools.
 
 5. **Try it.** In a chat, enable the connector and use the prompts from the
-   README table, e.g. *"What's running low on stock, and order 3 of the lowest
-   one for DemoCorp."* That exercises a read tool **and** the `place_order`
+   README table, e.g. _"What's running low on stock, and order 3 of the lowest
+   one for DemoCorp."_ That exercises a read tool **and** the `place_order`
    write tool in one turn.
 
 ### Notes
@@ -91,9 +96,11 @@ absolute path:
   "mcpServers": {
     "catalog": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/mcp-server-presentation/apps/raw-sdk/dist/main.stdio.js"]
-    }
-  }
+      "args": [
+        "/ABSOLUTE/PATH/TO/mcp-server-presentation/apps/raw-sdk/dist/main.stdio.js",
+      ],
+    },
+  },
 }
 ```
 

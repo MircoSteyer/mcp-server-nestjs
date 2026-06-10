@@ -42,12 +42,7 @@ export class McpService {
         inputSchema: { category: CATEGORY.optional() },
         annotations: { readOnlyHint: true },
       },
-      async ({ category }) =>
-        json(
-          this.catalog.listProducts({
-            category: category,
-          }),
-        ),
+      ({ category }) => json(this.catalog.listProducts({ category })),
     );
 
     server.registerTool(
@@ -58,7 +53,7 @@ export class McpService {
         inputSchema: { id: z.string().describe('Product id, e.g. p-001') },
         annotations: { readOnlyHint: true },
       },
-      async ({ id }) => {
+      ({ id }) => {
         const product = this.catalog.getProduct(id);
         return product ? json(product) : error(`unknown product: ${id}`);
       },
@@ -72,7 +67,7 @@ export class McpService {
         inputSchema: { query: z.string().min(1).describe('Search term') },
         annotations: { readOnlyHint: true },
       },
-      async ({ query }) => json(this.catalog.searchProducts(query)),
+      ({ query }) => json(this.catalog.searchProducts(query)),
     );
 
     server.registerTool(
@@ -84,7 +79,7 @@ export class McpService {
         inputSchema: { threshold: z.number().int().positive().optional() },
         annotations: { readOnlyHint: true },
       },
-      async ({ threshold }) => json(this.catalog.lowStockProducts(threshold)),
+      ({ threshold }) => json(this.catalog.lowStockProducts(threshold)),
     );
 
     server.registerTool(
@@ -99,7 +94,7 @@ export class McpService {
         },
         annotations: { readOnlyHint: true },
       },
-      async ({ status, customer }) =>
+      ({ status, customer }) =>
         json(this.catalog.listOrders({ status, customer })),
     );
 
@@ -111,7 +106,7 @@ export class McpService {
           'Total revenue and order count per category (excludes cancelled orders).',
         annotations: { readOnlyHint: true },
       },
-      async () => json(this.catalog.revenueByCategory()),
+      () => json(this.catalog.revenueByCategory()),
     );
 
     server.registerTool(
@@ -127,7 +122,7 @@ export class McpService {
         },
         annotations: { readOnlyHint: false },
       },
-      async ({ productId, quantity, customer }) => {
+      ({ productId, quantity, customer }) => {
         try {
           return json(
             this.catalog.placeOrder({ productId, quantity, customer }),

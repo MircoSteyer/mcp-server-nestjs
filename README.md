@@ -5,10 +5,10 @@ A worked example of exposing a NestJS application as a
 **same domain** (an in-memory product catalog) is exposed **two ways**, so you
 can see the trade-off for yourself:
 
-| App | How | What it shows |
-| --- | --- | --- |
+| App                            | How                                                                                            | What it shows                                                                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`apps/raw-sdk`](apps/raw-sdk) | [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk) directly | What's actually on the wire — the handshake, session handling, manual tool registration. No third-party runtime dependency beyond the official SDK. |
-| [`apps/rekog`](apps/rekog) | [`@rekog/mcp-nest`](https://github.com/rekog-labs/MCP-Nest) decorators | The ergonomic path — `@Tool` providers, auto-discovery, Zod validation, DI. A thin wrapper **over the same official SDK**. |
+| [`apps/rekog`](apps/rekog)     | [`@rekog/mcp-nest`](https://github.com/rekog-labs/MCP-Nest) decorators                         | The ergonomic path — `@Tool` providers, auto-discovery, Zod validation, DI. A thin wrapper **over the same official SDK**.                          |
 
 Both adapt the identical [`packages/domain`](packages/domain) facade. That's the
 core idea: **MCP is just a transport over business logic you already have.**
@@ -122,6 +122,30 @@ A handshake + `tools/list` + a real `tools/call`, all over curl:
 ./scripts/smoke.sh 3002    # rekog
 ```
 
+## Development & code quality
+
+The repo is configured to the standards you'd expect in a production codebase:
+
+- **Strict TypeScript** — `tsconfig.base.json` enables `strict` plus
+  `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`,
+  `noImplicitOverride`, `noFallthroughCasesInSwitch`, and
+  `noUncheckedIndexedAccess`.
+- **Type-aware ESLint** — `typescript-eslint`'s `strictTypeChecked` +
+  `stylisticTypeChecked` rule sets (including `no-explicit-any` and the
+  `no-unsafe-*` family). Nothing safety-related is switched off.
+- **Prettier** — formatting is enforced via `eslint-plugin-prettier`, so a lint
+  run also checks formatting.
+
+```bash
+pnpm build          # type-check + compile every package
+pnpm lint           # ESLint (type-aware) across both apps, autofix on
+pnpm format         # Prettier write across the repo
+pnpm format:check   # Prettier check only (use in CI)
+```
+
+> No `*.tsbuildinfo` is committed — it's TypeScript's machine-local incremental
+> build cache and is git-ignored. See the comment in [`.gitignore`](.gitignore).
+
 ## Connect it to Claude
 
 You can drive these servers from Claude as a custom connector (remote, over a
@@ -142,15 +166,15 @@ available via `pnpm stdio:raw` — see the same doc.
 
 ## The seven tools (both servers, identical)
 
-| Tool | Type | Example prompt |
-| --- | --- | --- |
-| `list_products` | read | "What products do we sell?" |
-| `get_product` | read | "Tell me about p-003." |
-| `search_products` | read | "Do we have anything for a desk?" |
-| `low_stock_products` | read | "What's running low on stock?" |
-| `list_orders` | read | "Show me Acme's orders." |
-| `revenue_by_category` | read | "Which category makes the most money?" |
-| `place_order` | **write** | "Order 2 monitors for DemoCorp." |
+| Tool                  | Type      | Example prompt                         |
+| --------------------- | --------- | -------------------------------------- |
+| `list_products`       | read      | "What products do we sell?"            |
+| `get_product`         | read      | "Tell me about p-003."                 |
+| `search_products`     | read      | "Do we have anything for a desk?"      |
+| `low_stock_products`  | read      | "What's running low on stock?"         |
+| `list_orders`         | read      | "Show me Acme's orders."               |
+| `revenue_by_category` | read      | "Which category makes the most money?" |
+| `place_order`         | **write** | "Order 2 monitors for DemoCorp."       |
 
 ## Stateful vs stateless
 

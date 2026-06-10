@@ -2,6 +2,12 @@
 dist/
 node_modules/
 build/
+
+# TypeScript's incremental-build cache. Written only when `incremental` or
+# `composite` is enabled in tsconfig (e.g. by some build tooling); it lets the
+# next compile reuse work from the last one. It's a machine-local, regenerable
+# build artifact — never commit it. (This project's current build doesn't emit
+# one, but the pattern stays so it's ignored if a tool ever turns incremental on.)
 *.tsbuildinfo
 
 # Logs

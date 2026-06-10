@@ -15,7 +15,8 @@
     "start:rekog": "pnpm --filter @nestjs-mcp/rekog start:dev",
     "stdio:raw": "pnpm --filter @nestjs-mcp/raw-sdk start:stdio",
     "lint": "pnpm -r lint",
-    "format": "prettier --write \"{packages,apps}/**/*.ts\""
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

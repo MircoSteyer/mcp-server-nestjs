@@ -1,0 +1,6 @@
+# Build output and dependencies
+dist/
+node_modules/
+
+# Generated / tool-managed — never hand- or Prettier-format these
+pnpm-lock.yaml

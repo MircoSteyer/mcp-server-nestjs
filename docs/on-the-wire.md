@@ -77,7 +77,9 @@ Server replies `202 Accepted` with an empty body.
         "inputSchema": {
           "$schema": "http://json-schema.org/draft-07/schema#",
           "type": "object",
-          "properties": { "threshold": { "type": "integer", "exclusiveMinimum": 0 } }
+          "properties": {
+            "threshold": { "type": "integer", "exclusiveMinimum": 0 }
+          }
         },
         "annotations": { "readOnlyHint": true }
       }
@@ -108,7 +110,10 @@ tool returns JSON-as-text so it's identical across both apps:
   "id": 3,
   "result": {
     "content": [
-      { "type": "text", "text": "[ { \"id\": \"p-005\", \"name\": \"Ergonomic Chair\", \"stock\": 2 }, … ]" }
+      {
+        "type": "text",
+        "text": "[ { \"id\": \"p-005\", \"name\": \"Ergonomic Chair\", \"stock\": 2 }, … ]"
+      }
     ]
   }
 }
@@ -121,10 +126,10 @@ layer.
 
 ## Where each step lives in the code
 
-| Wire step | raw-sdk | rekog |
-| --- | --- | --- |
-| accept POST/GET/DELETE, route by session | `src/mcp/mcp.controller.ts` (by hand) | handled by `McpModule` |
-| `initialize` / capabilities | `new McpServer(...)` in `mcp.service.ts` | `McpModule.forRoot(...)` |
-| `tools/list` schema | `registerTool(name, { inputSchema }, …)` | `@Tool({ parameters: z… })` |
-| `tools/call` dispatch | the `registerTool` handler | the decorated method body |
-| the actual work | `CatalogService` | `CatalogService` (same class) |
+| Wire step                                | raw-sdk                                  | rekog                         |
+| ---------------------------------------- | ---------------------------------------- | ----------------------------- |
+| accept POST/GET/DELETE, route by session | `src/mcp/mcp.controller.ts` (by hand)    | handled by `McpModule`        |
+| `initialize` / capabilities              | `new McpServer(...)` in `mcp.service.ts` | `McpModule.forRoot(...)`      |
+| `tools/list` schema                      | `registerTool(name, { inputSchema }, …)` | `@Tool({ parameters: z… })`   |
+| `tools/call` dispatch                    | the `registerTool` handler               | the decorated method body     |
+| the actual work                          | `CatalogService`                         | `CatalogService` (same class) |

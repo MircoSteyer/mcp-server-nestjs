@@ -43,7 +43,9 @@ export class CatalogService {
     const q = query.trim().toLowerCase();
     if (!q) return [];
     return this.products.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q),
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q),
     );
   }
 
@@ -53,10 +55,16 @@ export class CatalogService {
       .sort((a, b) => a.stock - b.stock);
   }
 
-  listOrders(filter?: { status?: Order['status']; customer?: string }): Order[] {
+  listOrders(filter?: {
+    status?: Order['status'];
+    customer?: string;
+  }): Order[] {
     return this.orders.filter((o) => {
       if (filter?.status && o.status !== filter.status) return false;
-      if (filter?.customer && o.customer.toLowerCase() !== filter.customer.toLowerCase()) {
+      if (
+        filter?.customer &&
+        o.customer.toLowerCase() !== filter.customer.toLowerCase()
+      ) {
         return false;
       }
       return true;
