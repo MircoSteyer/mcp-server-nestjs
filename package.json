@@ -11,6 +11,8 @@
   "scripts": {
     "build": "pnpm -r build",
     "build:domain": "pnpm --filter @nestjs-mcp/domain build",
+    "dev:raw": "pnpm --filter @nestjs-mcp/domain --filter @nestjs-mcp/raw-sdk build && concurrently --kill-others --names domain,build,server --prefix-colors magenta,blue,green \"pnpm --filter @nestjs-mcp/domain dev\" \"pnpm --filter @nestjs-mcp/raw-sdk watch\" \"node --watch apps/raw-sdk/dist/main.js\"",
+    "dev:rekog": "pnpm --filter @nestjs-mcp/domain --filter @nestjs-mcp/rekog build && concurrently --kill-others --names domain,build,server --prefix-colors magenta,blue,green \"pnpm --filter @nestjs-mcp/domain dev\" \"pnpm --filter @nestjs-mcp/rekog watch\" \"node --watch apps/rekog/dist/main.js\"",
     "start:raw": "pnpm --filter @nestjs-mcp/raw-sdk start:dev",
     "start:rekog": "pnpm --filter @nestjs-mcp/rekog start:dev",
     "stdio:raw": "pnpm --filter @nestjs-mcp/raw-sdk start:stdio",
@@ -20,6 +22,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
+    "concurrently": "^9.1.0",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",

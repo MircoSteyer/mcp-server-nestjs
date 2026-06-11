@@ -94,16 +94,33 @@ pnpm install
 pnpm build:domain   # apps import the domain's compiled dist/, so build it first
 ```
 
-> The domain is a real package consumed via `workspace:*`. After editing
-> `packages/domain`, rebuild it (`pnpm build:domain`) — or run
-> `pnpm --filter @nestjs-mcp/domain dev` in a side terminal to watch it.
+> The domain is a real package consumed via `workspace:*` — the apps import its
+> compiled `dist/`, not its source. So a change to `packages/domain` is only
+> visible to the apps after the domain is rebuilt. The `pnpm dev:*` commands
+> below do that for you automatically; you only need a manual `pnpm build:domain`
+> for the one-off build above or before `pnpm start:*`.
 
 ## Run
 
+For day-to-day development, one command per app watches **and** hot-reloads
+everything — the app _and_ the shared domain:
+
 ```bash
-pnpm start:raw     # raw-sdk app  → http://localhost:3001
-pnpm start:rekog   # rekog app    → http://localhost:3002
+pnpm dev:raw     # raw-sdk app  → http://localhost:3001
+pnpm dev:rekog   # rekog app    → http://localhost:3002
 ```
+
+Edit anything under `apps/<app>/src` **or** `packages/domain/src` and the running
+server restarts with your change — no manual rebuild. Each `dev:*` runs three
+watchers via [`concurrently`](https://www.npmjs.com/package/concurrently): a
+`tsc --watch` for the domain, a `tsc --watch` for the app, and a `node --watch`
+runner that reloads the process whenever either one re-emits. (Yes, the domain
+watcher rebuilds automatically — `node --watch` follows the linked domain `dist/`
+and restarts on it. Uses Node's built-in `--watch`, stable on Node 22+.)
+
+> Just want to run one app without watching the domain? `pnpm start:raw` /
+> `pnpm start:rekog` start it with Nest's own `--watch` (app code hot-reloads;
+> domain edits won't show until you rebuild the domain).
 
 Both expose **Streamable HTTP** at `POST/GET/DELETE /mcp`.
 
